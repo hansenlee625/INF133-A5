@@ -1,0 +1,72 @@
+<h2>Show</h2>
+<div class="controls" role="group" aria-label="Filter data">
+  <ion-button
+    [class.active]="dataFilter === 'all'"
+    [attr.aria-pressed]="dataFilter === 'all'"
+    [fill]="dataFilter === 'all' ? 'solid' : 'outline'"
+    (click)="filterChange.emit('all')">
+    All Data
+  </ion-button>
+
+  <ion-button
+    [class.active]="dataFilter === 'spending'"
+    [attr.aria-pressed]="dataFilter === 'spending'"
+    [fill]="dataFilter === 'spending' ? 'solid' : 'outline'"
+    (click)="filterChange.emit('spending')">
+    Spending
+  </ion-button>
+
+  <ion-button
+    [class.active]="dataFilter === 'earning'"
+    [attr.aria-pressed]="dataFilter === 'earning'"
+    [fill]="dataFilter === 'earning' ? 'solid' : 'outline'"
+    (click)="filterChange.emit('earning')">
+    Earning
+  </ion-button>
+</div>
+
+<h2>Filter by date</h2>
+<div class="controls">
+  <ion-select
+    label="Year"
+    labelPlacement="stacked"
+    [value]="selectedYear"
+    [disabled]="years.length === 0"
+    (ionChange)="yearChange.emit($event.detail.value)">
+    <ion-select-option value="all">All years</ion-select-option>
+    @for(year of years; track year){
+      <ion-select-option [value]="year">{{year}}</ion-select-option>
+    }
+  </ion-select>
+
+  <ion-select
+    label="Month"
+    labelPlacement="stacked"
+    [value]="selectedMonth"
+    [disabled]="months.length === 0"
+    (ionChange)="monthChange.emit($event.detail.value)">
+    <ion-select-option value="all">All months</ion-select-option>
+    @for(month of months; track month){
+      <ion-select-option [value]="month">{{month}}</ion-select-option>
+    }
+  </ion-select>
+</div>
+
+<h2>Sort by</h2>
+<div class="controls" role="group" aria-label="Sort order">
+  <ion-button
+    [class.active]="sortOrder === 'latest'"
+    [attr.aria-pressed]="sortOrder === 'latest'"
+    [fill]="sortOrder === 'latest' ? 'solid' : 'outline'"
+    (click)="sortChange.emit('latest')">
+    Latest First
+  </ion-button>
+
+  <ion-button
+    [class.active]="sortOrder === 'earliest'"
+    [attr.aria-pressed]="sortOrder === 'earliest'"
+    [fill]="sortOrder === 'earliest' ? 'solid' : 'outline'"
+    (click)="sortChange.emit('earliest')">
+    Earliest First
+  </ion-button>
+</div>
