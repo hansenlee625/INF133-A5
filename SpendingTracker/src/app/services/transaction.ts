@@ -14,7 +14,9 @@ export class Transactions {
   public loadError = signal<string | null>(null);
 
   private readonly _storage:Promise<void>;
+  private readonly _records = signal<TransactionRecords>({spending: [], earning: []});
   private queue:Promise<void> = Promise.resolve();
+  readonly records = this._records.asReadonly();
 
 	constructor(private transactionStorage:TransactionStorage){
     this._storage = this.loadInitialData();
@@ -79,6 +81,11 @@ export class Transactions {
     earning.forEach((record) => {
       Transactions.AllTransactions.push(record);
       Transactions.AllEarning.push(record);
+    });
+
+    this._records.set({
+      spending: Transactions.AllSpending.slice(),
+      earning: Transactions.AllEarning.slice()
     });
   }
 
