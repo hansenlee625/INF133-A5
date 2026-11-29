@@ -1,0 +1,35 @@
+<div class="data-list">
+  @for(record of records; track record.id){
+    <article class="data-card">
+      <p class="summary">
+        Date: {{record.date | date: "mediumDate"}},
+        {{record.date | date: "HH:mm"}}<br>
+        Amount: {{record.amount.toString()}}
+      </p>
+
+      @if(record.category === "spending"){
+        <p>Location: {{record.location}}</p>
+        <p>Spending for: {{record.beneficiary}}</p>
+      }
+      @else{
+        <p>Earning Source: {{record.source || "Not specified"}}</p>
+      }
+
+      @if(record.note){
+        <p>Self Note: {{record.note}}</p>
+      }
+
+      <div class="record-actions">
+        <ion-button
+          fill="outline"
+          color="danger"
+          (click)="deleteRequest.emit(record)">
+          Delete
+        </ion-button>
+      </div>
+    </article>
+  }
+  @empty{
+    <p class="empty-message">No transactions to show yet.</p>
+  }
+</div>
