@@ -6,11 +6,47 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">view-transactions</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <section class="page-content">
+    <h1>View All Data</h1>
+
+    @if(transactions.loading()){
+      <p>Loading saved data…</p>
+    }
+    @else if(transactions.loadError(); as error){
+      <p role="alert">{{error}}</p>
+    }
+    @else{
+      <app-data-sorting-controls
+        [dataFilter]="dataFilter()"
+        [sortOrder]="sortOrder()"
+        [selectedYear]="selectedYear()"
+        [selectedMonth]="selectedMonth()"
+        [years]="years()"
+        [months]="months()"
+        (filterChange)="dataFilter.set($event)"
+        (sortChange)="sortOrder.set($event)"
+        (yearChange)="changeYear($event)"
+        (monthChange)="selectedMonth.set($event)">
+      </app-data-sorting-controls>
+
+      <app-data-list
+        [records]="displayedData()"
+        (deleteRequest)="requestDelete($event)">
+      </app-data-list>
+
+      @if(deleteError){
+        <p role="alert">{{deleteError}}</p>
+      }
+    }
+
+    <ion-alert
+      [isOpen]="pendingDelete !== null"
+      header="Delete this entry?"
+      message="Delete action CANNOT be undone."
+      [buttons]="deleteButtons"
+      (didDismiss)="pendingDelete = null">
+    </ion-alert>
+  </section>
 </ion-content>
 
 <app-bottom-nav currentView="view"></app-bottom-nav>
