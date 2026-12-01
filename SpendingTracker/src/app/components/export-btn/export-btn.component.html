@@ -1,0 +1,7 @@
+<ion-button [disabled]="disabled" (click)="exportJson()">
+  Export All Transactions
+</ion-button>
+
+@if(error(); as message){
+  <p role="alert">{{message}}</p>
+}
