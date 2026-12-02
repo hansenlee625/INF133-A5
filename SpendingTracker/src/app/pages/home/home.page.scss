@@ -1,0 +1,141 @@
+/* Page layout */
+.page-content{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    font-family: var(--ion-font-family);
+    color: var(--app-text);
+}
+
+.home-screen{
+    padding-top: 28px;
+    text-align: center;
+}
+
+.home-screen ion-card{
+    padding: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface);
+    color: var(--app-text);
+    box-shadow: none;
+}
+
+.home-screen, .log-form{
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Font and text */
+.home-screen h1, .log-form h1{
+    margin: 12px 0 24px;
+    font-size: clamp(1.5rem, 5vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--app-text);
+}
+
+.log-form h2{
+    margin: 24px 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--app-text);
+}
+
+.home-screen p, .log-form p{
+    margin: 12px 0;
+    font-size: 0.95rem;
+    color: var(--app-text-muted);
+}
+
+/* home-screen log-form buttons */
+.home-screen ion-button, .log-form ion-button{
+    margin: 12px 0 0;
+    min-height: 44px;
+    
+    font-weight: 600;
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --color: var(--app-accent-contrast);
+    --border-radius: 10px;
+    --background: var(--app-accent);
+    --background-hover: var(--app-accent);
+    --background-hover-opacity: 0.9;
+    --background-activated: var(--app-accent);
+    --background-activated-opacity: 0.8;
+    --background-focused: var(--app-accent);
+    --background-focused-opacity: 0.9;
+}
+.home-screen ion-button[fill="outline"], .log-form ion-button[fill="outline"]{
+    --color: var(--app-accent);
+    --border-color: var(--app-border-strong);
+    --border-style: solid;
+    --border-width: 1px;
+    --background: transparent;
+    --background-hover: var(--app-surface);
+    --background-hover-opacity: 1;
+    --background-activated: var(--app-surface);
+    --background-activated-opacity: 1;
+    --background-focused: var(--app-surface);
+    --background-focused-opacity: 1;
+    
+}
+.home-screen ion-button[fill="clear"], .log-form ion-button[fill="clear"]{
+    --color: var(--app-accent);
+    --background: transparent;
+    --background-hover: var(--app-surface);
+    --background-hover-opacity: 1;
+    --background-activated: var(--app-surface);
+    --background-activated-opacity: 1;
+    --background-focused: var(--app-surface);
+    --background-focused-opacity: 1;
+}
+.home-screen ion-button:focus-within, .log-form ion-button:focus-within{
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px; border-radius: 10px;
+}
+
+/* Form inputs */
+.log-form ion-input{
+    color-scheme: var(--app-color-scheme);
+    --color: var(--app-text);
+    --highlight-color-focused: var(--app-accent);
+    --highlight-color-valid: var(--app-accent);
+    --highlight-color-invalid: var(--app-danger);
+}
+.log-form ion-textarea{
+    font-family: var(--ion-font-family);
+    font-size: 0.95rem; line-height: 1.6;
+    margin-top: 8px;
+    border-radius: 12px;
+    background: var(--app-input-bg);
+    --background: var(--app-input-bg);
+    --color: var(--app-text);
+    --placeholder-color: var(--app-text-muted);
+    --placeholder-opacity: 0.8;
+    --border-radius: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --highlight-color-focused: var(--app-accent);
+    --highlight-color-valid: var(--app-accent);
+    --highlight-color-invalid: var(--app-danger);
+}
+.log-form ion-textarea:focus-within{
+    border-color: var(--app-accent);
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+}
+
+/* Compact screens */
+@media(max-width: 480px){
+    .page-content{padding: 20px 16px 32px;}
+    .home-screen{padding-top: 20px;}
+}
