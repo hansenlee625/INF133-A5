@@ -35,3 +35,46 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 @import "@ionic/angular/css/palettes/dark.class.css";
 /* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+
+/* --- Additional Global Styling --- */
+/* Warm Sage & Terracotta Theme (Light Mode) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root{
+    --ion-font-family: 'Plus Jakarta Sans', sans-serif;
+    --app-bg: #F6F4EF;
+    --app-surface: #EFECE4;
+    --app-input-bg: #FAF9F6;
+    --app-text: #232622;
+    --app-text-muted: #5C615A;
+    --app-accent: #3F6E58;
+    --app-accent-contrast: #F6F4EF;
+    --app-warning: #B57A2A;
+    --app-danger: #B84A39;
+    --app-danger-bg: rgba(184, 74, 57, 0.1);
+    --app-border: #DDD8CD;
+    --app-border-strong: #C6C0B2;
+
+    --ion-background-color: var(--app-bg);
+    --ion-text-color: var(--app-text);
+    --ion-border-color: var(--app-border); 
+}
+/* Warm Sage & Terracotta Theme (Dark Mode) */
+.ion-palette-dark{
+    --app-bg: #181A17;
+    --app-surface: #222521;
+    --app-input-bg: #1E211D;
+    --app-text: #EAE6DD;
+    --app-text-muted: #A4A89F;
+    --app-accent: #6FA388;
+    --app-accent-contrast: #141714;
+    --app-warning: #D89B48;
+    --app-danger: #E07A67;
+    --app-danger-bg: rgba(224, 122, 103, 0.14);
+    --app-border: #2F332D;
+    --app-border-strong: #434840;
+
+    --ion-background-color: var(--app-bg);
+    --ion-text-color: var(--app-text);
+    --ion-border-color: var(--app-border);
+}
