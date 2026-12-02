@@ -1,0 +1,32 @@
+:host{
+    display: inline-block;
+    font-family: var(--ion-font-family);
+}
+
+ion-button{
+    margin: 0; min-height: 44px;
+    font-family: var(--ion-font-family);
+    font-weight: 600;
+    text-transform: none;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --color: var(--app-accent-contrast);
+    --border-radius: 10px;
+    --background: var(--app-accent);
+    --background-hover: var(--app-accent);
+    --background-hover-opacity: 0.9;
+    --background-activated: var(--app-accent);
+    --background-activated-opacity: 0.8;
+    --background-focused: var(--app-accent);
+    --background-focused-opacity: 0.9;
+}
+
+ion-button:focus-within{
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+ion-button[disabled]{
+    opacity: 0.45;
+}
