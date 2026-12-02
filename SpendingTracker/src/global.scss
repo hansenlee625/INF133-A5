@@ -41,6 +41,7 @@
 /* Warm Sage & Terracotta Theme (Light Mode) */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 :root{
+    --app-color-scheme: light;
     --ion-font-family: 'Plus Jakarta Sans', sans-serif;
     --app-bg: #F6F4EF;
     --app-surface: #EFECE4;
@@ -61,6 +62,7 @@
 }
 /* Warm Sage & Terracotta Theme (Dark Mode) */
 .ion-palette-dark{
+    --app-color-scheme: dark;
     --app-bg: #181A17;
     --app-surface: #222521;
     --app-input-bg: #1E211D;
