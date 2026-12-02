@@ -1,0 +1,59 @@
+/* Page layout */
+.page-content{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    font-family: var(--ion-font-family);
+    color: var(--app-text);
+}
+
+/* Font and text */
+.page-content h1{
+    margin: 12px 0 24px;
+    font-size: clamp(1.5rem, 5vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--app-text);
+}
+
+.page-content p{
+    margin: 12px 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--app-text-muted);
+}
+
+/* Page components layout */
+.page-content app-data-sorting-controls, .page-content app-export-btn, .page-content app-data-list{
+    display: block;
+}
+
+/* Filter and sorting panel */
+.page-content app-data-sorting-controls{
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface);
+    color: var(--app-text);
+}
+
+/* Export action */
+.page-content app-export-btn{
+    margin-bottom: 24px;
+}
+
+/* Results */
+.page-content app-data-list{
+    margin-top: 8px;
+}
+
+/* Compact screens */
+@media(max-width: 480px){
+    .page-content{padding: 20px 16px 32px;}
+    .page-content app-data-sorting-controls{padding: 12px;}
+}
