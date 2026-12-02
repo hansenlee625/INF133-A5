@@ -1,0 +1,95 @@
+:host{
+    display: block;
+    font-family: var(--ion-font-family);
+    color: var(--app-text);
+}
+
+/* Section headings */
+h2{
+    margin: 24px 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--app-text);
+}
+h2:first-child{margin-top: 0;}
+
+/* Control layout */
+.controls{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Unselected filter and sort buttons */
+.controls ion-button{
+    font-family: var(--ion-font-family);
+    font-size: 0.9rem;
+    font-weight: 600;
+    flex: 1 1 auto;
+    min-height: 44px;
+    text-transform: none;
+    --color: var(--app-text);
+    --background: transparent;
+    --border-color: var(--app-border-strong);
+    --border-style: solid;
+    --border-width: 1px;
+    --border-radius: 10px;
+    --box-shadow: none;
+    --background-hover: var(--app-input-bg);
+    --background-hover-opacity: 1;
+    --background-activated: var(--app-input-bg);
+    --background-activated-opacity: 1;
+    --background-focused: var(--app-input-bg);
+    --background-focused-opacity: 1;
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+/* Selected filter and sort buttons */
+.controls ion-button.active{
+    --color: var(--app-accent-contrast);
+    --background: var(--app-accent);
+    --border-color: var(--app-accent);
+    --background-hover: var(--app-accent);
+    --background-hover-opacity: 0.9;
+    --background-activated: var(--app-accent);
+    --background-activated-opacity: 0.8;
+    --background-focused: var(--app-accent);
+    --background-focused-opacity: 0.9;
+}
+
+/* Visible focus */
+.controls ion-button:focus-within{
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Year and month fields */
+.controls ion-select{
+    font-family: var(--ion-font-family);
+    font-size: 0.95rem;
+    flex: 1 1 140px;
+    padding: 10px 14px;
+    border: 1px solid var(--app-border-strong);
+    border-radius: 10px;
+    background: var(--app-input-bg);
+    color: var(--app-text);
+    --placeholder-color: var(--app-text-muted);
+    --placeholder-opacity: 0.8;
+    --highlight-color-focused: var(--app-accent);
+    --highlight-color-valid: var(--app-accent);
+    --highlight-color-invalid: var(--app-danger);
+}
+
+.controls ion-select:focus-within{
+    border-color: var(--app-accent);
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+}
+.controls ion-select[disabled]{
+    opacity: 0.45;
+}
