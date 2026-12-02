@@ -16,6 +16,11 @@
       <p role="alert">{{error}}</p>
     }
     @else{
+      <app-export-btn
+        [records]="transactions.records()"
+        [disabled]="transactions.loading() || !!transactions.loadError()">
+      </app-export-btn>
+
       <app-data-sorting-controls
         [dataFilter]="dataFilter()"
         [sortOrder]="sortOrder()"
@@ -28,11 +33,6 @@
         (yearChange)="changeYear($event)"
         (monthChange)="selectedMonth.set($event)">
       </app-data-sorting-controls>
-
-      <app-export-btn
-        [records]="transactions.records()"
-        [disabled]="transactions.loading() || !!transactions.loadError()">
-      </app-export-btn>
 
       <app-data-list
         [records]="displayedData()"
