@@ -26,7 +26,7 @@
               <p>Date: {{spending.transactionDate | date: 'mediumDate'}}</p>
               <p>Amount: {{spending.transactionAmount.toString()}}</p>
               <p>Location: {{spending.transactionLocation}}</p>
-              <p>Beneficiary: {{spending.beneficiary}}</p>
+              <p>Spending for: {{spending.beneficiary}}</p>
             }
             @else{
               <p>No spending logged yet.</p>
@@ -91,13 +91,14 @@
           <ion-input
             label="Location"
             labelPlacement="stacked"
+            placeholder="E.g., Anteatery, 4001 Mesa Rd"
             [(ngModel)]="locationInput">
           </ion-input>
 
           <ion-input
-            label="Beneficiary (optional)"
+            label="This spending was for... (optional)"
             labelPlacement="stacked"
-            placeholder="Defaults to Self"
+            placeholder="Self"
             [(ngModel)]="beneficiaryInput">
           </ion-input>
         }
@@ -110,8 +111,7 @@
         }
 
         <ion-textarea
-          label="Note (optional)"
-          labelPlacement="stacked"
+          placeholder="Additional note (optional)"
           [(ngModel)]="noteInput">
         </ion-textarea>
 
