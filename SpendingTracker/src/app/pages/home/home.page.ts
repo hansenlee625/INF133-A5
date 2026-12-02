@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule, formatDate } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonToast, IonInput } from '@ionic/angular';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonToast, IonInput, IonTextarea } from '@ionic/angular';
 import { ThemeSwitchComponent } from '../../components/theme-switch/theme-switch.component';
 import { BottomNavComponent } from '../../components/bottom-nav/bottom-nav.component';
 import { Transactions } from '../../services/transaction';
@@ -14,7 +14,7 @@ import Decimal from 'decimal.js';
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonToast, IonInput, CommonModule, FormsModule, ThemeSwitchComponent, BottomNavComponent],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonToast, IonInput, CommonModule, FormsModule, ThemeSwitchComponent, BottomNavComponent, IonTextarea],
 })
 export class HomePage implements OnInit {
   constructor(public transactions: Transactions){}
