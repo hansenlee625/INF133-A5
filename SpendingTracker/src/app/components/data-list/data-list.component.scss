@@ -1,0 +1,57 @@
+:host{
+    display: block;
+    font-family: var(--ion-font-family);
+    color: var(--app-text);
+}
+
+.data-list{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.data-card{
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.data-card p{
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--app-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.data-card .summary{
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--app-text);
+    border-bottom: 1px solid var(--app-border-strong);
+}
+
+.record-actions{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.empty-message{
+    margin: 0;
+    padding: 24px 16px;
+    border: 1px dashed var(--app-border-strong);
+    border-radius: 12px;
+    background: var(--app-surface);
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--app-text-muted);
+}
