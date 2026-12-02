@@ -5,6 +5,7 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonAlert } from '@ionic/an
 import { DataSortingControlsComponent } from '../../components/data-sorting-controls/data-sorting-controls.component';
 import { DataListComponent } from '../../components/data-list/data-list.component';
 import { ThemeSwitchComponent } from '../../components/theme-switch/theme-switch.component';
+import { ExportBtnComponent } from '../../components/export-btn/export-btn.component';
 import { BottomNavComponent } from '../../components/bottom-nav/bottom-nav.component';
 import { Transactions } from '../../services/transaction';
 import { DisplayRecord, DataFilter, SortOrder, YearFilter, MonthFilter } from '../../data/display-record';
@@ -13,7 +14,7 @@ import { DisplayRecord, DataFilter, SortOrder, YearFilter, MonthFilter } from '.
   selector: 'app-view-transactions',
   templateUrl: './view-transactions.page.html',
   styleUrls: ['./view-transactions.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonAlert, CommonModule, FormsModule, ThemeSwitchComponent, DataSortingControlsComponent, DataListComponent ,BottomNavComponent],
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonAlert, CommonModule, FormsModule, ThemeSwitchComponent, ExportBtnComponent, DataSortingControlsComponent, DataListComponent ,BottomNavComponent],
 })
 export class ViewTransactionsPage{
   constructor(public transactions: Transactions){}

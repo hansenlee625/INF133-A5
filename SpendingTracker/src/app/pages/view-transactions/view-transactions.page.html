@@ -29,6 +29,11 @@
         (monthChange)="selectedMonth.set($event)">
       </app-data-sorting-controls>
 
+      <app-export-btn
+        [records]="transactions.records()"
+        [disabled]="transactions.loading() || !!transactions.loadError()">
+      </app-export-btn>
+
       <app-data-list
         [records]="displayedData()"
         (deleteRequest)="requestDelete($event)">
