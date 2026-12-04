@@ -21,9 +21,13 @@
     gap: 8px;
 }
 
+.data-card h1{
+    text-transform: capitalize;
+    color: var(--app-text);
+}
+
 .data-card p{
     margin: 0;
-    font-size: 0.95rem;
     line-height: 1.65;
     color: var(--app-text-muted);
     overflow-wrap: anywhere;

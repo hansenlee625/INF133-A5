@@ -1,9 +1,9 @@
 <div class="data-list">
   @for(record of records; track record.id){
     <article class="data-card">
+      <h1>{{record.category}}</h1>
       <p class="summary">
-        Date: {{record.date | date: "mediumDate"}},
-        {{record.date | date: "HH:mm"}}<br>
+        Date: {{record.date | date: "mediumDate"}}, {{record.date | date: "HH:mm"}}<br>
         Amount: {{record.amount.toString()}}
       </p>
 
