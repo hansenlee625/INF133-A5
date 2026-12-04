@@ -1,11 +1,27 @@
+ion-toolbar{
+  --min-height: 85px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+}
+
 .bottom-nav{
   display: flex;
   justify-content: space-evenly;
+  align-items: center;
+  width: min(90vw, 500px);
+  margin: 0 auto;
+  min-height: 64px;
+  padding: 8px;
+  gap: 10px;
+  border-radius: 18px;
+  background: var(--app-bg);
 }
 
 .bottom-nav ion-button{
   flex: 1;
+  height: 52px;
   --color: var(--ion-text);
+  --border-radius: 14px;
 }
 
 .bottom-nav ion-button.active{
