@@ -23,6 +23,13 @@
     box-shadow: none;
 }
 
+.home-screen ion-card-content h2{
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--app-text);
+}
+
 .home-screen, .log-form{
     width: 100%;
     max-width: 400px;

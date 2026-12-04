@@ -41,13 +41,19 @@ export class HomePage implements OnInit {
       undefined
     );
   }
-
   get lastEarning(): Earning|undefined{ //last = most recent
     return Transactions.AllEarning.reduce<Earning | undefined>((latest, record) =>
       !latest || record.transactionDate.getTime() >= latest.transactionDate.getTime() ? record : latest,
       undefined
     );
   }
+
+  get spendingSum(): Decimal{
+    return Transactions.AllSpending.reduce((total, record) => total.plus(record.transactionAmount), new Decimal(0));
+  }
+  get earningSum(): Decimal{
+    return Transactions.AllEarning.reduce((total, record) => total.plus(record.transactionAmount), new Decimal(0));
+}
 
   private localDateTimeString(date:Date): string{return formatDate(date, 'yyyy-MM-ddTHH:mm', 'en-US');}
 

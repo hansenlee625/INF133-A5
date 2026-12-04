@@ -15,18 +15,16 @@
 
     @if(selectedForm === null) {
       <div class="home-screen">
-        <h1>Recent Transactions</h1>
+        <h1>All-Time Transaction Amount</h1>
 
         <ion-card>
           <ion-card-header>
-            <ion-card-title>Most Recent Spending</ion-card-title>
+            <ion-card-title>Your Cumulative Spending</ion-card-title>
           </ion-card-header>
           <ion-card-content>
             @if(lastSpending; as spending){
-              <p>Date: {{spending.transactionDate | date: 'mediumDate'}}</p>
-              <p>Amount: {{spending.transactionAmount.toString()}}</p>
-              <p>Location: {{spending.transactionLocation}}</p>
-              <p>Spending for: {{spending.beneficiary}}</p>
+              <h2>${{spendingSum.toString()}}</h2>
+              <p>With most recent spending on {{spending.transactionDate | date: 'mediumDate'}}</p>
             }
             @else{
               <p>No spending logged yet.</p>
@@ -36,13 +34,12 @@
 
         <ion-card>
           <ion-card-header>
-            <ion-card-title>Most Recent Earning</ion-card-title>
+            <ion-card-title>Your Cumulative Earning</ion-card-title>
           </ion-card-header>
           <ion-card-content>
             @if(lastEarning; as earning){
-              <p>Date: {{earning.transactionDate | date: 'mediumDate'}}</p>
-              <p>Amount: {{earning.transactionAmount.toString()}}</p>
-              <p>Earning Source: {{earning.earningSource || 'Not specified'}}</p>
+              <h2>${{earningSum.toString()}}</h2>
+              <p>With most recent earning on {{earning.transactionDate | date: 'mediumDate'}}</p>
             }
             @else{
               <p>No earnings logged yet.</p>
@@ -83,7 +80,7 @@
           labelPlacement="stacked"
           type="text"
           inputmode="decimal"
-          placeholder="Example: 12.50"
+          placeholder="E.g., 5, 12.50, 14.2, ..."
           [(ngModel)]="amountInput">
         </ion-input>
 
@@ -91,14 +88,14 @@
           <ion-input
             label="Location"
             labelPlacement="stacked"
-            placeholder="E.g., Anteatery, 4001 Mesa Rd"
+            placeholder="E.g., Anteatery, 4001 Mesa Rd, ..."
             [(ngModel)]="locationInput">
           </ion-input>
 
           <ion-input
             label="This spending was for... (optional)"
             labelPlacement="stacked"
-            placeholder="Self"
+            placeholder="E.g., Self, Family, ..."
             [(ngModel)]="beneficiaryInput">
           </ion-input>
         }
@@ -106,6 +103,7 @@
           <ion-input
             label="Source (optional)"
             labelPlacement="stacked"
+            placeholder="E.g., Work, Savings, ..."
             [(ngModel)]="sourceInput">
           </ion-input>
         }
