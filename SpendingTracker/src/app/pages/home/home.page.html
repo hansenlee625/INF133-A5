@@ -134,10 +134,11 @@
   </section>
 
   <ion-toast
+    cssClass="custom-toast"
     [isOpen]="toastOpen"
     [message]="toastMessage"
-    [duration]="2000"
-    position="bottom"
+    [duration]="1500"
+    position="middle"
     (didDismiss)="toastOpen = false">
   </ion-toast>
 
